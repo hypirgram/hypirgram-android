@@ -24,6 +24,17 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
 
+      - name: Generate build keystore
+        run: |
+          mkdir -p TMessagesProj/config
+          keytool -genkeypair -v \
+            -keystore TMessagesProj/config/release.keystore \
+            -storepass MyPass123 \
+            -keypass MyPass123 \
+            -alias owpengramkey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Hypirgram, OU=Mobile, O=Hypirgram, L=Unknown, ST=Unknown, C=US"
+
       - name: Build Debug APK
         run: |
           chmod +x gradlew
